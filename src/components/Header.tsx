@@ -15,8 +15,11 @@ export function Header({ active }: { active?: Section }) {
   return (
     <header className={styles.nav}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand}>
-          {site.name}
+        <Link href="/" aria-label={site.name} className={styles.brand}>
+          <svg className={styles.mark} viewBox="6 4 20.4 24" fill="currentColor" aria-hidden="true">
+            <path d="M6 4h6v24H6zM14 8.79v8.53L24.89 4h-6.98zM26.37 28 14 13.68v8.26L19.23 28z" />
+          </svg>
+          <span className={styles.name}>{site.name}</span>
         </Link>
         <nav aria-label="Primary" className={styles.links}>
           {NAV.map(({ key, label, href }) => (

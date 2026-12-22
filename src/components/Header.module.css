@@ -27,10 +27,17 @@
   padding: 0 12px;
   display: flex;
   align-items: center;
+  gap: 9px;
   font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--head);
+  color: #000000;
+}
+
+.mark {
+  flex: none;
+  width: 17px;
+  height: 20px;
 }
 
 .links {
@@ -145,5 +152,27 @@
     left: 9px;
     right: 9px;
     bottom: 11px;
+  }
+}
+
+@media (max-width: 370px) {
+  .name {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .inner {
+    gap: 6px;
+  }
+
+  .link {
+    padding: 0 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .link::after {
+    left: 6px;
+    right: 6px;
   }
 }

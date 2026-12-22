@@ -3,9 +3,10 @@ import type { StaticImageData } from "next/image";
 export type LinkItem = { label: string; href: string };
 
 export const site = {
-  name: "Geon",
-  title: "Spatial Design, AI Research | Geon",
-  description: "Portfolio of Geon. Spatial design projects and AI research.",
+  name: "Ko Geon",
+  brand: "Geon Ko Works",
+  title: "Spatial Design, AI Research | Geon Ko Works",
+  description: "Portfolio of Ko Geon. Spatial design projects and AI research.",
   role: "[Role · Field]",
   statement: "[One-line statement: what you design and what you study]",
   intro: "[Short introduction, two or three sentences.]",

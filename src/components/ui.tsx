@@ -61,10 +61,12 @@ export function Hello({ children }: { children: ReactNode }) {
   return <p className={styles.hello}>{children}</p>;
 }
 
-export function Title({ children, gradient, long }: { children: ReactNode; gradient?: boolean; long?: boolean }) {
+export function Title({ children, gradient, long }: { children: string; gradient?: boolean; long?: boolean }) {
+  const cut = gradient ? children.lastIndexOf(" ") + 1 : children.length;
   return (
     <h1 className={cx(styles.h1, long && styles.h1Long)}>
-      {gradient ? <span className={styles.gradient}>{children}</span> : children}
+      {children.slice(0, cut)}
+      {gradient && <span className={styles.gradient}>{children.slice(cut)}</span>}
     </h1>
   );
 }
