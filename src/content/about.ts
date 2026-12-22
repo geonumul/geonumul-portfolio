@@ -1,3 +1,5 @@
+import cuk from "@/assets/logo-cuk.png";
+import quorate from "@/assets/logo-quorate.png";
 import type { Entry } from "./research";
 
 export const about = {
@@ -9,12 +11,14 @@ export const about = {
       title: "AI Researcher",
       where: "Quorate, hybrid",
       note: "Building drawing automation for GMP (pharmaceutical manufacturing) plants.",
+      logo: quorate,
     },
     {
       when: "Sep 2025 – Dec 2025",
       title: "Undergraduate Teaching Assistant",
       where: "The Catholic University of Korea",
       note: "Supported lab sessions and assignments in major courses.",
+      logo: cuk,
     },
     {
       when: "Jul 2022 – Jan 2024",
@@ -28,6 +32,7 @@ export const about = {
       title: "The Catholic University of Korea",
       where: "Double major in Spatial Design & Consumer Studies and Artificial Intelligence",
       note: "GPA 4.1 / 4.5",
+      logo: cuk,
     },
   ] as Entry[],
   awards: [

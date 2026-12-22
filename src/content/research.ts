@@ -12,7 +12,7 @@ export type Publication = {
   links?: LinkItem[];
 };
 
-export type Entry = { when: string; title: string; where: string; note?: string };
+export type Entry = { when: string; title: string; where: string; note?: string; logo?: StaticImageData };
 
 export type Photo = { image: StaticImageData; alt: string; caption: string };
 

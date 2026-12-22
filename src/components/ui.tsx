@@ -247,7 +247,12 @@ export function Timeline({ entries }: { entries: Entry[] }) {
   return (
     <div>
       {entries.map((entry, i) => (
-        <article key={i} className={styles.item}>
+        <article key={i} className={cx(styles.item, entry.logo && styles.itemLogo)}>
+          {entry.logo && (
+            <span className={styles.logo}>
+              <Image src={entry.logo} alt="" sizes="58px" />
+            </span>
+          )}
           <p className={styles.when}>{entry.when}</p>
           <h3 className={styles.itemTitle}>{entry.title}</h3>
           <p className={styles.where}>{entry.where}</p>
@@ -279,7 +284,13 @@ export function Schools({ entries }: { entries: Entry[] }) {
     <div className={styles.edu}>
       {entries.map((entry, i) => (
         <article key={i} className={styles.school}>
-          <span className={styles.crest} aria-hidden="true" />
+          {entry.logo ? (
+            <span className={cx(styles.crest, styles.crestLogo)}>
+              <Image src={entry.logo} alt="" sizes="84px" />
+            </span>
+          ) : (
+            <span className={styles.crest} aria-hidden="true" />
+          )}
           <div>
             <p className={styles.when}>{entry.when}</p>
             <h3 className={styles.schoolTitle}>{entry.title}</h3>
