@@ -27,7 +27,7 @@
   padding: 0 12px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -36,8 +36,8 @@
 
 .mark {
   flex: none;
-  width: 17px;
-  height: 20px;
+  width: 11.9px;
+  height: 14px;
 }
 
 .links {
@@ -158,6 +158,11 @@
 @media (max-width: 370px) {
   .name {
     display: none;
+  }
+
+  .mark {
+    width: 15.3px;
+    height: 18px;
   }
 }
 
