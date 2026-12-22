@@ -5,14 +5,15 @@ import {
   Anchors,
   Arrow,
   Chips,
-  CvSection,
+  Display,
   EntryRows,
   Eyebrow,
   Giant,
-  Lead,
   Row,
   Rows,
+  Section,
   SmartLink,
+  Stats,
   ui,
 } from "@/components/ui";
 import { research } from "@/content/research";
@@ -20,6 +21,8 @@ import { research } from "@/content/research";
 export const metadata: Metadata = { title: "Research" };
 
 export default function ResearchPage() {
+  const { publications, projects, talks } = research;
+
   return (
     <>
       <Header active="research" />
@@ -27,21 +30,30 @@ export default function ResearchPage() {
         <section className={ui.pageHead}>
           <Eyebrow>{research.eyebrow}</Eyebrow>
           <Giant size="long">Research</Giant>
-          <Lead className={ui.leadGap}>{research.statement}</Lead>
+          <Display>{research.statement}</Display>
           <Chips items={research.interests} />
         </section>
 
-        <Anchors
-          items={[
-            ["Publications", "publications"],
-            ["Projects", "projects"],
-            ["Talks", "talks"],
-          ]}
-        />
+        <div className={ui.stack}>
+          <Anchors
+            items={[
+              ["Publications", "publications"],
+              ["Projects", "projects"],
+              ["Talks", "talks"],
+            ]}
+          />
+          <Stats
+            items={[
+              [publications.length, "Publications"],
+              [projects.length, "Research projects"],
+              [talks.length, "Talks"],
+            ]}
+          />
+        </div>
 
-        <CvSection id="publications" title="Publications">
+        <Section id="publications" title="Publications" count={publications.length}>
           <Rows>
-            {research.publications.map((paper, i) => (
+            {publications.map((paper, i) => (
               <Row
                 key={i}
                 when={paper.year}
@@ -57,18 +69,18 @@ export default function ResearchPage() {
                   </span>
                 }
               >
-                <span className={ui.muted}>{paper.authors}</span>
-                <span className={ui.meta}>{paper.venue}</span>
+                <span>{paper.authors}</span>
+                <span className={ui.dim}>{paper.venue}</span>
               </Row>
             ))}
           </Rows>
-        </CvSection>
-        <CvSection id="projects" title="Projects">
-          <EntryRows entries={research.projects} />
-        </CvSection>
-        <CvSection id="talks" title="Talks" last>
-          <EntryRows entries={research.talks} />
-        </CvSection>
+        </Section>
+        <Section id="projects" title="Projects" count={projects.length}>
+          <EntryRows entries={projects} />
+        </Section>
+        <Section id="talks" title="Talks" count={talks.length} last>
+          <EntryRows entries={talks} />
+        </Section>
       </main>
       <Footer />
     </>

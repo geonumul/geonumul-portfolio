@@ -1,5 +1,6 @@
 .hero {
-  padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 112px);
+  padding-top: clamp(40px, 6vw, 80px);
+  padding-bottom: clamp(40px, 5vw, 72px);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -11,33 +12,27 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
 }
 
 .heroTitle {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .statement {
-  margin-top: clamp(8px, 2vw, 24px);
-  max-width: 720px;
-  font-family: var(--font-head);
-  font-weight: 500;
-  font-size: clamp(22px, 2.5vw, 36px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  margin-top: clamp(4px, 1.6vw, 20px);
 }
 
 .intro {
-  max-width: 560px;
-  color: var(--muted);
+  max-width: 34em;
+  font-size: 19px;
+  color: var(--ink-dim);
 }
 
 .heroButtons {
-  padding-top: 8px;
+  padding-top: 6px;
 }
 
 .heroMedia {
@@ -45,78 +40,92 @@
   min-width: 0;
 }
 
-.section {
-  border-top: 1px solid var(--line);
-  padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 8vw, 112px);
+.strip {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.stripInner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 10px var(--pad-x);
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 2px 32px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.stats {
+  padding-top: clamp(24px, 3vw, 40px);
+}
+
+.block {
+  padding-top: clamp(72px, 10vw, 150px);
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 3vw, 48px);
+  gap: clamp(28px, 3.4vw, 52px);
 }
 
-.tight {
-  gap: clamp(20px, 2.4vw, 36px);
-}
-
-.pair {
+.stagger {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
-  gap: 40px 24px;
+  align-items: start;
+  gap: 40px clamp(24px, 6vw, 96px);
+}
+
+@media (min-width: 960px) {
+  .stagger > :nth-child(even) {
+    margin-top: clamp(48px, 9vw, 140px);
+  }
 }
 
 .about {
-  border-top: 1px solid var(--line);
-  padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 8vw, 112px);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px 64px;
-}
-
-.aboutTitle {
-  flex: 0 0 240px;
-}
-
-.aboutBody {
-  flex: 999 1 480px;
-  min-width: 0;
+  padding-top: clamp(72px, 10vw, 150px);
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: clamp(24px, 3vw, 44px);
+}
+
+.bigText {
+  max-width: 17em;
+  font-weight: 500;
+  font-size: clamp(30px, 5.2vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .strengths {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 28px clamp(24px, 3vw, 48px);
 }
 
 .strength {
   border-top: 1px solid var(--line);
-  padding-top: 16px;
+  padding-top: 18px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-.number {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--accent);
+  gap: 8px;
 }
 
 .strengthTitle {
-  font-family: var(--font-head);
-  font-weight: 500;
-  font-size: 20px;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
-.more {
-  align-self: flex-start;
+.strengthText {
+  color: var(--ink-dim);
 }
 
 .contact {
-  border-top: 1px solid var(--line);
-  padding: clamp(40px, 5vw, 72px) 0 clamp(48px, 6vw, 88px);
+  padding-top: clamp(80px, 11vw, 170px);
+  padding-bottom: clamp(36px, 5vw, 64px);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -124,10 +133,9 @@
 
 .email {
   align-self: flex-start;
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: clamp(32px, 5.4vw, 80px);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  font-size: clamp(34px, 6.4vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.055em;
   overflow-wrap: anywhere;
 }

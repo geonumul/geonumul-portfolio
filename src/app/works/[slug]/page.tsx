@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Arrow, Eyebrow, H2, LabelLink, Lead, Media, cx, ui } from "@/components/ui";
+import { Arrow, Display, Eyebrow, H2, Media, Panel, Pill, cx, ui } from "@/components/ui";
 import { type Figure, projects } from "@/content/projects";
 import styles from "./project.module.css";
 
@@ -20,7 +20,7 @@ function Case({ number, title, children }: { number: string; title: string; chil
   return (
     <section className={styles.case}>
       <div className={styles.caseHead}>
-        <span className={styles.number}>{number}</span>
+        <span className={cx(ui.label, styles.number)}>{number}</span>
         <H2 small>{title}</H2>
       </div>
       <p className={styles.caseText}>{children}</p>
@@ -66,22 +66,24 @@ export default async function ProjectPage({ params }: PageProps<"/works/[slug]">
       <Header active="works" />
       <main id="main" className={ui.wrap}>
         <section className={styles.head}>
-          <div className={styles.back}>
-            <LabelLink href="/works" back>
+          <div>
+            <Pill href="/works" back>
               Works
-            </LabelLink>
+            </Pill>
           </div>
-          <Eyebrow className={styles.eyebrow}>
-            {project.year} · {project.type}
-          </Eyebrow>
-          <h1 className={styles.title}>{project.title}</h1>
-          <Lead className={styles.summary}>{project.summary}</Lead>
+          <div className={styles.titleBlock}>
+            <Eyebrow>
+              {project.type}, {project.year}
+            </Eyebrow>
+            <h1 className={styles.title}>{project.title}</h1>
+            <Display>{project.summary}</Display>
+          </div>
         </section>
 
         <dl className={styles.meta}>
           {meta.map(([label, value]) => (
             <div key={label} className={styles.metaItem}>
-              <dt className={styles.metaLabel}>{label}</dt>
+              <dt className={cx(ui.label, styles.metaLabel)}>{label}</dt>
               <dd className={styles.metaValue}>{value}</dd>
             </div>
           ))}
@@ -97,30 +99,40 @@ export default async function ProjectPage({ params }: PageProps<"/works/[slug]">
           />
         </div>
 
-        <Case number="01" title="Background">
-          {project.background}
-        </Case>
-        <Case number="02" title="Problem">
-          {project.problem}
-        </Case>
-        <Figures items={[project.figures.context]} label="Site, plan or diagram" ratio="16 / 9" />
-        <Case number="03" title="My role">
-          {project.myRole}
-        </Case>
-        <Case number="04" title="Approach">
-          {project.approach}
-        </Case>
-        <Figures items={project.figures.process} label="Process image" ratio="4 / 3" />
-        <Case number="05" title="Result">
-          {project.result}
-        </Case>
-        <Figures items={[project.figures.final]} label="Final image" ratio="16 / 9" />
-        <Case number="06" title="Learnings">
-          {project.learnings}
-        </Case>
+        <div className={styles.story}>
+          <Panel className={styles.sheet}>
+            <Case number="01" title="Background">
+              {project.background}
+            </Case>
+            <Case number="02" title="Problem">
+              {project.problem}
+            </Case>
+          </Panel>
+          <Figures items={[project.figures.context]} label="Site, plan or diagram" ratio="16 / 9" />
+          <Panel className={styles.sheet}>
+            <Case number="03" title="My role">
+              {project.myRole}
+            </Case>
+            <Case number="04" title="Approach">
+              {project.approach}
+            </Case>
+          </Panel>
+          <Figures items={project.figures.process} label="Process image" ratio="4 / 3" />
+          <Panel className={styles.sheet}>
+            <Case number="05" title="Result">
+              {project.result}
+            </Case>
+          </Panel>
+          <Figures items={[project.figures.final]} label="Final image" ratio="16 / 9" />
+          <Panel className={styles.sheet}>
+            <Case number="06" title="Learnings">
+              {project.learnings}
+            </Case>
+          </Panel>
+        </div>
 
         <Link href={`/works/${next.slug}`} className={styles.next}>
-          <span className={cx(ui.label, ui.muted)}>Next project</span>
+          <span className={ui.label}>Next project</span>
           <span className={styles.nextTitle}>
             {next.title}
             <Arrow />

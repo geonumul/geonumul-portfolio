@@ -14,25 +14,27 @@ export type Section = (typeof NAV)[number]["key"];
 export function Header({ active }: { active?: Section }) {
   return (
     <header className={styles.header}>
-      <div className={cx(ui.wrap, styles.inner)}>
-        <Link href="/" className={cx(ui.tap, styles.brand)}>
-          {site.name}
-        </Link>
-        <nav aria-label="Primary" className={cx(ui.label, styles.nav)}>
-          {NAV.map(({ key, label, href }) => (
-            <Link
-              key={key}
-              href={href}
-              aria-current={key === active ? "page" : undefined}
-              className={cx(ui.tap, styles.link, key === active && styles.active)}
-            >
-              {label}
-            </Link>
-          ))}
-          <a href="#contact" className={cx(ui.tap, styles.link)}>
-            Contact
-          </a>
-        </nav>
+      <div className={ui.wrap}>
+        <div className={styles.bar}>
+          <Link href="/" className={cx(ui.tap, styles.brand)}>
+            {site.name}
+          </Link>
+          <nav aria-label="Primary" className={cx(ui.label, styles.nav)}>
+            {NAV.map(({ key, label, href }) => (
+              <Link
+                key={key}
+                href={href}
+                aria-current={key === active ? "page" : undefined}
+                className={cx(ui.tap, styles.link, key === active && styles.active)}
+              >
+                {label}
+              </Link>
+            ))}
+            <a href="#contact" className={cx(ui.tap, styles.link, styles.extra)}>
+              Contact
+            </a>
+          </nav>
+        </div>
       </div>
     </header>
   );

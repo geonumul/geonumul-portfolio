@@ -9,6 +9,8 @@ export { styles as ui };
 
 export const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(" ");
 
+export const ordinal = (index: number) => `(${String(index + 1).padStart(2, "0")})`;
+
 const ARROWS = {
   right: "M2.5 8h11M9.5 4l4 4-4 4",
   left: "M13.5 8h-11M6.5 4l-4 4 4 4",
@@ -16,7 +18,9 @@ const ARROWS = {
   out: "M4.5 11.5l7-7M6 4.5h5.5V10",
 };
 
-export function Arrow({ to = "right" }: { to?: keyof typeof ARROWS }) {
+type ArrowTo = keyof typeof ARROWS;
+
+export function Arrow({ to = "right" }: { to?: ArrowTo }) {
   return (
     <svg
       className={styles.arrow}
@@ -57,8 +61,8 @@ export function SmartLink({ href, className, children }: { href: string; classNa
   );
 }
 
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cx(styles.label, styles.eyebrow, className)}>{children}</p>;
+export function Eyebrow({ children }: { children: ReactNode }) {
+  return <p className={cx(styles.label, styles.eyebrow)}>{children}</p>;
 }
 
 export function Giant({ children, size }: { children: ReactNode; size?: "home" | "long" }) {
@@ -69,6 +73,10 @@ export function Giant({ children, size }: { children: ReactNode; size?: "home" |
   );
 }
 
+export function Display({ children, className }: { children: ReactNode; className?: string }) {
+  return <p className={cx(styles.display, className)}>{children}</p>;
+}
+
 export function Lead({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={cx(styles.lead, className)}>{children}</p>;
 }
@@ -77,9 +85,9 @@ export function H2({ children, small, className }: { children: ReactNode; small?
   return <h2 className={cx(styles.h2, small && styles.h2Small, className)}>{children}</h2>;
 }
 
-export function Chips({ items }: { items: string[] }) {
+export function Chips({ items, onSurface }: { items: string[]; onSurface?: boolean }) {
   return (
-    <ul className={styles.chips}>
+    <ul className={cx(styles.chips, onSurface && styles.onSurface)}>
       {items.map((item, i) => (
         <li key={i} className={styles.chip}>
           {item}
@@ -98,9 +106,9 @@ export function Button({ href, primary, children }: { href: string; primary?: bo
   );
 }
 
-export function LabelLink({ href, children, arrow = "right", back }: { href: string; children: ReactNode; arrow?: keyof typeof ARROWS; back?: boolean }) {
+export function Pill({ href, children, arrow = "right", back }: { href: string; children: ReactNode; arrow?: ArrowTo; back?: boolean }) {
   return (
-    <SmartLink href={href} className={cx(styles.tap, styles.label, styles.muted)}>
+    <SmartLink href={href} className={cx(styles.pill, styles.label)}>
       {back && <Arrow to="left" />}
       {children}
       {!back && <Arrow to={arrow} />}
@@ -108,13 +116,8 @@ export function LabelLink({ href, children, arrow = "right", back }: { href: str
   );
 }
 
-export function SectionHead({ title, link, href }: { title: string; link: string; href: string }) {
-  return (
-    <div className={styles.sectionHead}>
-      <H2>{title}</H2>
-      <LabelLink href={href}>{link}</LabelLink>
-    </div>
-  );
+export function Panel({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cx(styles.panel, className)}>{children}</div>;
 }
 
 export function Media({ image, alt = "", label, ratio, sizes }: { image?: StaticImageData; alt?: string; label: string; ratio: string; sizes: string }) {
@@ -132,28 +135,32 @@ export function Media({ image, alt = "", label, ratio, sizes }: { image?: Static
   );
 }
 
-export function ProjectTile({ project, label = "Project image", ratio = "4 / 3", sizes, detailed }: { project: Project; label?: string; ratio?: string; sizes: string; detailed?: boolean }) {
-  const Title = detailed ? "h2" : "h3";
+export function WorkCard({ project, index, ratio = "4 / 3", sizes, as: Title = "h3" }: { project: Project; index: number; ratio?: string; sizes: string; as?: "h2" | "h3" }) {
   return (
-    <Link href={`/works/${project.slug}`} className={styles.tile}>
-      <Media image={project.cover} label={label} ratio={ratio} sizes={sizes} />
-      <div className={styles.tileInfo}>
-        <div className={styles.tileRow}>
-          <Title className={cx(styles.tileTitle, detailed && styles.tileTitleSmall)}>{project.title}</Title>
-          <span className={styles.meta}>{detailed ? project.year : `${project.year} · ${project.role}`}</span>
-        </div>
-        {detailed && (
-          <span className={styles.tileSub}>
-            {project.role} · {project.type}
-          </span>
+    <Link href={`/works/${project.slug}`} className={styles.card}>
+      <div className={cx(styles.cardMedia, project.cover && styles.cardFilled)} style={{ aspectRatio: ratio }}>
+        {project.cover ? (
+          <>
+            <Image src={project.cover} alt="" fill sizes={sizes} placeholder="blur" />
+            <span className={styles.cardShade} />
+          </>
+        ) : (
+          <span className={styles.cardSlot}>Project image</span>
         )}
+        <Title className={styles.cardTitle}>{project.title}</Title>
+      </div>
+      <div className={styles.cardCaption}>
+        <span>
+          {project.role}, {project.year}
+        </span>
+        <span>{ordinal(index)}</span>
       </div>
     </Link>
   );
 }
 
-export function Rows({ children, ruled }: { children: ReactNode; ruled?: boolean }) {
-  return <div className={cx(styles.rows, ruled && styles.ruled)}>{children}</div>;
+export function Rows({ children }: { children: ReactNode }) {
+  return <div className={styles.rows}>{children}</div>;
 }
 
 export function Row({ when, title, children, end, href }: { when: string; title: string; children?: ReactNode; end?: ReactNode; href?: string }) {
@@ -182,20 +189,24 @@ export function EntryRows({ entries }: { entries: Entry[] }) {
     <Rows>
       {entries.map((entry, i) => (
         <Row key={i} when={entry.when} title={entry.title}>
-          <span className={styles.muted}>{entry.detail}</span>
+          <span className={styles.dim}>{entry.detail}</span>
         </Row>
       ))}
     </Rows>
   );
 }
 
-export function CvSection({ id, title, last, children }: { id: string; title: string; last?: boolean; children: ReactNode }) {
+export function Section({ id, title, count, last, children }: { id: string; title: string; count?: number; last?: boolean; children: ReactNode }) {
   return (
-    <section id={id} className={cx(styles.cv, last && styles.cvLast)}>
-      <H2 small className={styles.cvTitle}>
-        {title}
-      </H2>
-      <div className={styles.cvBody}>{children}</div>
+    <section id={id} className={cx(styles.section, last && styles.sectionLast)}>
+      <div className={styles.sectionHead}>
+        <span className={styles.bar} />
+        <div className={styles.titleRow}>
+          <H2>{title}</H2>
+          {count !== undefined && <span className={styles.count}>{count}</span>}
+        </div>
+      </div>
+      <Panel>{children}</Panel>
     </section>
   );
 }
@@ -209,5 +220,34 @@ export function Anchors({ items }: { items: [label: string, id: string][] }) {
         </a>
       ))}
     </nav>
+  );
+}
+
+export function Stats({ items }: { items: [value: number, label: string][] }) {
+  return (
+    <div className={styles.stats}>
+      {items.map(([value, label]) => (
+        <div key={label} className={styles.stat}>
+          <span className={styles.statValue}>{value}</span>
+          <span className={styles.statLabel}>{label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function BigHead({ labels, title, link, href }: { labels: [string, string]; title: string; link: string; href: string }) {
+  return (
+    <div className={styles.bigHead}>
+      <div className={cx(styles.ruled, styles.label)}>
+        {labels.map((label) => (
+          <span key={label}>{label}</span>
+        ))}
+      </div>
+      <div className={styles.bigRow}>
+        <h2 className={styles.huge}>{title}</h2>
+        <Pill href={href}>{link}</Pill>
+      </div>
+    </div>
   );
 }

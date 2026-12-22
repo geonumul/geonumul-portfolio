@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Eyebrow, Giant, ui } from "@/components/ui";
+import { Eyebrow, Giant, Lead, ui } from "@/components/ui";
 import { WorksGrid } from "@/components/WorksGrid";
 import { projects, worksIntro } from "@/content/projects";
-import styles from "./works.module.css";
 
 export const metadata: Metadata = { title: "Works" };
 
@@ -18,7 +17,7 @@ export default function WorksPage() {
         <section className={ui.pageHead}>
           <Eyebrow>{projects.length} projects</Eyebrow>
           <Giant>Works</Giant>
-          <p className={styles.intro}>{worksIntro}</p>
+          <Lead>{worksIntro}</Lead>
         </section>
         <WorksGrid projects={projects} categories={categories} />
       </main>

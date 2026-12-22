@@ -1,39 +1,37 @@
 .filter {
-  border-top: 1px solid var(--line);
-  padding: 20px 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .chip {
   min-height: 44px;
+  border: 1px solid var(--line);
   padding: 0 18px;
   display: flex;
   align-items: center;
-  border: 1px solid var(--line);
   border-radius: 999px;
-  background: none;
-  color: var(--muted);
+  background: transparent;
+  color: var(--ink);
   cursor: pointer;
 }
 
 .chip:hover {
-  color: var(--fg);
+  background: var(--tint);
 }
 
 .on,
 .on:hover {
-  border-color: var(--fg);
-  background: var(--fg);
-  color: var(--bg);
-  font-weight: 500;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .grid {
-  padding: 20px 0 clamp(56px, 8vw, 112px);
+  padding: clamp(24px, 3vw, 40px) 0 clamp(24px, 4vw, 56px);
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
-  gap: 48px 24px;
+  gap: 44px 24px;
 }

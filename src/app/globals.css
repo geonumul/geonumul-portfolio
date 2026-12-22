@@ -1,19 +1,22 @@
 :root {
-  --bg: #0d0d0e;
-  --fg: #f1f0ec;
-  --muted: #a3a3a8;
-  --faint: #8b8b91;
-  --line: #2b2b30;
-  --slot: #1a1a1d;
-  --outline: #5a5a61;
-  --accent: #c6f24e;
+  --grad: linear-gradient(to top, #f3e7e9 0%, #e3eeff 99%, #e3eeff 100%);
+  --ink: #17173b;
+  --ink-dim: #55577a;
+  --accent: #3b45c4;
+  --paper: #ffffff;
+  --surface: rgba(255, 255, 255, 0.62);
+  --tint: rgba(23, 23, 59, 0.06);
+  --slot: linear-gradient(to top, #ecd3da 0%, #d0dffd 100%);
+  --line: rgba(23, 23, 59, 0.24);
+  --line-soft: rgba(23, 23, 59, 0.1);
 
-  --font-head: var(--font-archivo), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-body: var(--font-inter), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
 
   --wrap: 1320px;
   --pad-x: clamp(20px, 4vw, 40px);
+  --radius: 24px;
+  --radius-media: 16px;
 }
 
 *,
@@ -23,8 +26,9 @@
 }
 
 html {
-  color-scheme: dark;
-  background: var(--bg);
+  color-scheme: light;
+  background: #e3eeff;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -37,12 +41,23 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  background-image: var(--grad);
 }
 
 h1,
@@ -59,7 +74,7 @@ a {
 }
 
 a:hover {
-  opacity: 0.7;
+  opacity: 0.68;
 }
 
 button {
@@ -67,8 +82,13 @@ button {
   color: inherit;
 }
 
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -76,12 +96,12 @@ button {
   position: absolute;
   left: var(--pad-x);
   top: -100px;
-  z-index: 10;
-  padding: 12px 16px;
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--bg);
-  font-weight: 500;
+  z-index: 20;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
 }
 
 .skip:focus {

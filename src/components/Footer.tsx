@@ -4,9 +4,9 @@ import styles from "./Footer.module.css";
 
 export function Social() {
   return (
-    <div className={cx(ui.label, ui.muted, styles.social)}>
+    <div className={styles.social}>
       {site.links.map((link, i) => (
-        <SmartLink key={i} href={link.href} className={ui.tap}>
+        <SmartLink key={i} href={link.href} className={cx(ui.pill, ui.label)}>
           {link.label}
           <Arrow to="out" />
         </SmartLink>
@@ -30,29 +30,21 @@ function Bar() {
 export function Footer({ contact = true }: { contact?: boolean }) {
   if (!contact) {
     return (
-      <footer className={styles.footer}>
-        <div className={cx(ui.wrap, styles.slim)}>
-          <Bar />
-        </div>
+      <footer className={ui.wrap}>
+        <Bar />
       </footer>
     );
   }
   return (
-    <footer id="contact" className={styles.footer}>
-      <div className={cx(ui.wrap, styles.inner)}>
-        <div className={styles.top}>
-          <div className={styles.contact}>
-            <Eyebrow>Contact</Eyebrow>
-            <SmartLink href={site.email.href} className={cx(ui.tap, styles.email)}>
-              {site.email.label}
-            </SmartLink>
-          </div>
-          <Social />
-        </div>
-        <div className={styles.ruled}>
-          <Bar />
-        </div>
+    <footer id="contact" className={cx(ui.wrap, styles.footer)}>
+      <div className={styles.contact}>
+        <Eyebrow>Contact</Eyebrow>
+        <SmartLink href={site.email.href} className={cx(ui.tap, styles.email)}>
+          {site.email.label}
+        </SmartLink>
+        <Social />
       </div>
+      <Bar />
     </footer>
   );
 }

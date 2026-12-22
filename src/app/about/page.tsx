@@ -1,7 +1,19 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Anchors, Button, Chips, CvSection, EntryRows, Eyebrow, Giant, Lead, Media, cx, ui } from "@/components/ui";
+import {
+  Anchors,
+  Button,
+  Chips,
+  Display,
+  EntryRows,
+  Eyebrow,
+  Giant,
+  Media,
+  Section,
+  cx,
+  ui,
+} from "@/components/ui";
 import { about } from "@/content/about";
 import { site } from "@/content/site";
 import styles from "./about.module.css";
@@ -17,7 +29,7 @@ export default function AboutPage() {
           <div className={styles.heroText}>
             <Eyebrow>{about.eyebrow}</Eyebrow>
             <Giant>About</Giant>
-            <Lead className={ui.leadGap}>{about.bio}</Lead>
+            <Display>{about.bio}</Display>
             <div className={cx(ui.buttons, styles.buttons)}>
               <Button href={about.cv.href} primary>
                 {about.cv.label}
@@ -46,30 +58,30 @@ export default function AboutPage() {
           ]}
         />
 
-        <CvSection id="experience" title="Experience">
+        <Section id="experience" title="Experience">
           <EntryRows entries={about.experience} />
-        </CvSection>
-        <CvSection id="education" title="Education">
+        </Section>
+        <Section id="education" title="Education">
           <EntryRows entries={about.education} />
-        </CvSection>
-        <CvSection id="awards" title="Awards">
+        </Section>
+        <Section id="awards" title="Awards" count={about.awards.length}>
           <EntryRows entries={about.awards} />
-        </CvSection>
-        <CvSection id="activities" title="Activities">
+        </Section>
+        <Section id="activities" title="Activities" count={about.activities.length}>
           <EntryRows entries={about.activities} />
-        </CvSection>
-        <CvSection id="skills" title="Skills" last>
+        </Section>
+        <Section id="skills" title="Skills" last>
           <div className={styles.skills}>
             {about.skills.map((group, i) => (
               <div key={i} className={styles.group}>
                 <span className={ui.when}>{group.group}</span>
                 <div className={styles.groupItems}>
-                  <Chips items={group.items} />
+                  <Chips items={group.items} onSurface />
                 </div>
               </div>
             ))}
           </div>
-        </CvSection>
+        </Section>
       </main>
       <Footer />
     </>

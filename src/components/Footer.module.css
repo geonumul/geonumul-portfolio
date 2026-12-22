@@ -1,59 +1,37 @@
 .footer {
-  border-top: 1px solid var(--line);
-}
-
-.inner {
-  padding-top: clamp(32px, 4vw, 56px);
-  padding-bottom: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.slim {
-  padding-bottom: 12px;
-}
-
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 32px;
+  padding-top: clamp(56px, 8vw, 120px);
 }
 
 .contact {
+  padding-bottom: clamp(32px, 4vw, 56px);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 18px;
 }
 
 .email {
   align-self: flex-start;
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: clamp(24px, 3vw, 40px);
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: clamp(30px, 4.6vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
   overflow-wrap: anywhere;
 }
 
 .social {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 32px;
-}
-
-.ruled {
-  border-top: 1px solid var(--line);
+  gap: 8px;
 }
 
 .bar {
+  border-top: 1px solid var(--line);
+  padding: 4px 0 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0 24px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
 }
