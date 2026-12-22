@@ -1,0 +1,295 @@
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-inline: var(--pad-x);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tap {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.arrow {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.eyebrow {
+  color: var(--accent);
+}
+
+.giant {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(72px, 15vw, 216px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.giantHome {
+  font-size: clamp(88px, 19vw, 272px);
+}
+
+.giantLong {
+  font-size: clamp(64px, 15vw, 216px);
+}
+
+.lead {
+  max-width: 760px;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.leadGap {
+  margin-top: 12px;
+}
+
+.h2 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(28px, 3.4vw, 48px);
+  letter-spacing: -0.03em;
+}
+
+.h2Small {
+  font-size: 28px;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  min-height: 48px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.slot,
+.media {
+  width: 100%;
+  border-radius: 4px;
+  background: var(--slot);
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--faint);
+  text-align: center;
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+}
+
+.media img {
+  object-fit: cover;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tileRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.tileTitle {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.tileTitleSmall {
+  font-size: 20px;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tileSub {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows > .row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.rows > .row:last-child {
+  padding-bottom: 0;
+}
+
+.ruled {
+  border-bottom: 1px solid var(--line);
+}
+
+.ruled > .row:first-child {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.ruled > .row:last-child {
+  padding-bottom: 20px;
+}
+
+.when {
+  flex: 0 0 96px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rowMain {
+  flex: 999 1 240px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rowTitle {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.rowEnd {
+  margin-left: auto;
+  display: flex;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cv {
+  border-top: 1px solid var(--line);
+  padding: clamp(32px, 4vw, 56px) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 64px;
+}
+
+.cvLast {
+  padding-bottom: clamp(56px, 8vw, 112px);
+}
+
+.cvTitle {
+  flex: 0 0 240px;
+}
+
+.cvBody {
+  flex: 999 1 480px;
+  min-width: 0;
+}
+
+.anchors {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+  color: var(--muted);
+}
+
+.pageHead {
+  padding: clamp(48px, 7vw, 96px) 0 clamp(32px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
