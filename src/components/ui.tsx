@@ -147,18 +147,36 @@ export function Section({
   );
 }
 
-export function Media({ image, alt = "", label, ratio, sizes, className }: { image?: StaticImageData; alt?: string; label: string; ratio: string; sizes: string; className?: string }) {
-  if (!image) {
-    return (
-      <div className={cx(styles.slot, className)} style={{ aspectRatio: ratio }}>
-        {label}
-      </div>
-    );
-  }
+export function Media({
+  image,
+  alt,
+  ratio,
+  sizes,
+  className,
+  preload,
+  plain,
+}: {
+  image: StaticImageData;
+  alt: string;
+  ratio?: string;
+  sizes: string;
+  className?: string;
+  preload?: boolean;
+  plain?: boolean;
+}) {
   return (
-    <div className={cx(styles.media, className)} style={{ aspectRatio: ratio }}>
-      <Image src={image} alt={alt} fill sizes={sizes} placeholder="blur" />
+    <div className={cx(styles.media, className)} style={{ aspectRatio: ratio ?? `${image.width} / ${image.height}` }}>
+      <Image src={image} alt={alt} fill sizes={sizes} placeholder={plain ? "empty" : "blur"} preload={preload} />
     </div>
+  );
+}
+
+export function Shot({ image, alt, caption, ratio, sizes }: { image: StaticImageData; alt: string; caption: string; ratio?: string; sizes: string }) {
+  return (
+    <figure>
+      <Media image={image} alt={alt} ratio={ratio} sizes={sizes} />
+      <figcaption className={styles.caption}>{caption}</figcaption>
+    </figure>
   );
 }
 
@@ -166,7 +184,7 @@ export function WorkCard({ project, sizes, as: Heading = "h3" }: { project: Proj
   return (
     <Link href={`/works/${project.slug}`} className={styles.work}>
       <div className={styles.thumb}>
-        {project.cover ? <Image src={project.cover} alt="" fill sizes={sizes} placeholder="blur" /> : "Project image"}
+        <Image src={project.thumb ?? project.cover} alt="" fill sizes={sizes} placeholder="blur" />
       </div>
       <div className={styles.workBody}>
         <div className={styles.meta}>
@@ -180,18 +198,36 @@ export function WorkCard({ project, sizes, as: Heading = "h3" }: { project: Proj
   );
 }
 
-export function Pubs({ papers, links }: { papers: Publication[]; links?: boolean }) {
+const ME = "Geon Ko";
+
+function Authors({ names }: { names: string }) {
+  const at = names.indexOf(ME);
+  if (at === -1) return <>{names}</>;
+  return (
+    <>
+      {names.slice(0, at)}
+      <strong>{ME}</strong>
+      {names.slice(at + ME.length)}
+    </>
+  );
+}
+
+export function Pubs({ papers }: { papers: Publication[] }) {
   return (
     <ul className={styles.pubs}>
       {papers.map((paper, i) => (
         <li key={i} className={styles.pub}>
           <div className={styles.meta}>
             <Tag>{paper.venue}</Tag>
+            {paper.award && <Tag rose>{paper.award}</Tag>}
             <span className={styles.yr}>{paper.year}</span>
           </div>
           <h3 className={styles.cardTitle}>{paper.title}</h3>
-          <p className={styles.cardText}>{paper.authors}</p>
-          {links && (
+          <p className={styles.cardText}>
+            <Authors names={paper.authors} />
+          </p>
+          {paper.note && <p className={styles.pubNote}>{paper.note}</p>}
+          {paper.links && paper.links.length > 0 && (
             <div className={styles.pubLinks}>
               {paper.links.map((link) => (
                 <SmartLink key={link.label} href={link.href} className={styles.textLink}>

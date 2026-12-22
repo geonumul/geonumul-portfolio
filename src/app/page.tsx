@@ -21,10 +21,10 @@ export default function HomePage() {
             <Chips items={site.keywords} />
             <div className={ui.links}>
               <Btn href={emailHref} main>
-                Email me
+                Email
               </Btn>
-              {site.links.map((link, i) => (
-                <Btn key={i} href={link.href}>
+              {site.links.map((link) => (
+                <Btn key={link.label} href={link.href}>
                   {link.label}
                 </Btn>
               ))}
@@ -34,9 +34,10 @@ export default function HomePage() {
             <Media
               image={site.portrait}
               alt={`Portrait of ${site.name}`}
-              label="Portrait"
               ratio="1 / 1"
               sizes="(min-width: 820px) 390px, 250px"
+              preload
+              plain
             />
           </figure>
         </section>
@@ -44,7 +45,7 @@ export default function HomePage() {
         <Stats
           items={[
             [projects.length, "Projects"],
-            [research.publications.length, "Publications"],
+            [research.publications.length, "Papers"],
             [about.awards.length, "Awards"],
           ]}
         />
@@ -67,11 +68,11 @@ export default function HomePage() {
           lead={research.statement}
           action={<Btn href="/research">All research</Btn>}
         >
-          <Pubs papers={research.publications.slice(0, 3)} />
+          <Pubs papers={research.publications} />
         </Section>
 
         <Section id="experience" title="Experience" action={<Btn href="/about">More about me</Btn>}>
-          <Timeline entries={about.experience} />
+          <Timeline entries={about.experience.slice(0, 2)} />
         </Section>
 
         <Section id="education" title="Education">

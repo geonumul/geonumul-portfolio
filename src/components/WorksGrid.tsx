@@ -29,7 +29,7 @@ export function WorksGrid({ projects, categories }: { projects: Project[]; categ
             <WorkCard
               key={project.slug}
               project={project}
-              sizes="(min-width: 900px) 320px, (min-width: 620px) 50vw, 100vw"
+              sizes="(min-width: 1040px) 506px, (min-width: 620px) 50vw, 100vw"
               as="h2"
             />
           ),

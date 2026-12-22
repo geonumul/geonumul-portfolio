@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Bio, Btn, Chips, Hello, Rows, Schools, Section, Timeline, Title, ui } from "@/components/ui";
 import { about } from "@/content/about";
+import { emailHref, site } from "@/content/site";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -16,10 +17,14 @@ export default function AboutPage() {
           <Title>About</Title>
           <Bio>{about.bio}</Bio>
           <div className={ui.links}>
-            <Btn href={about.cv.href} main>
-              {about.cv.label}
+            <Btn href={emailHref} main>
+              Email
             </Btn>
-            <Btn href={about.link.href}>{about.link.label}</Btn>
+            {site.links.map((link) => (
+              <Btn key={link.label} href={link.href}>
+                {link.label}
+              </Btn>
+            ))}
           </div>
         </section>
 
@@ -37,8 +42,8 @@ export default function AboutPage() {
         </Section>
         <Section id="skills" title="Skills">
           <ul className={ui.rows}>
-            {about.skills.map((group, i) => (
-              <li key={i}>
+            {about.skills.map((group) => (
+              <li key={group.group}>
                 <span className={ui.rowWhen}>{group.group}</span>
                 <Chips items={group.items} className={ui.rowChips} />
               </li>

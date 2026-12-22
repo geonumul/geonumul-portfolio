@@ -16,5 +16,6 @@ Open http://localhost:3000.
 - `src/app` — pages: Home, Works, project detail, Research, About
 - `src/components` — shared layout and UI
 - `src/content` — site text and project data
+- `src/assets` — images
 
-Text is still placeholder. Replace the bracketed values in `src/content` and the pages pick them up.
+Edit the files in `src/content` and the pages pick the changes up.
