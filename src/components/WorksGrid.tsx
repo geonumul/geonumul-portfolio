@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Project } from "@/content/projects";
-import { WorkCard, cx } from "./ui";
+import { WorkCard, cx, ui } from "./ui";
 import styles from "./WorksGrid.module.css";
 
 export function WorksGrid({ projects, categories }: { projects: Project[]; categories: string[] }) {
@@ -23,14 +23,13 @@ export function WorksGrid({ projects, categories }: { projects: Project[]; categ
           </button>
         ))}
       </div>
-      <section aria-label="Projects" className={styles.grid}>
-        {projects.map((project, i) =>
+      <section aria-label="Projects" className={cx(ui.works, styles.grid)}>
+        {projects.map((project) =>
           active && project.category !== active ? null : (
             <WorkCard
               key={project.slug}
               project={project}
-              index={i}
-              sizes="(min-width: 1280px) 33vw, (min-width: 860px) 50vw, 100vw"
+              sizes="(min-width: 900px) 320px, (min-width: 620px) 50vw, 100vw"
               as="h2"
             />
           ),

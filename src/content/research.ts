@@ -8,7 +8,7 @@ export type Publication = {
   links: LinkItem[];
 };
 
-export type Entry = { when: string; title: string; detail: string };
+export type Entry = { when: string; title: string; where: string; note?: string };
 
 const publication: Publication = {
   year: "[Year]",
@@ -29,11 +29,12 @@ export const research = {
   projects: Array.from({ length: 2 }, (): Entry => ({
     when: "[Period]",
     title: "[Project title]",
-    detail: "[Lab or funding body] · [Role]",
+    where: "[Lab or funding body]",
+    note: "[Your role]",
   })),
   talks: Array.from({ length: 2 }, (): Entry => ({
     when: "[Year]",
     title: "[Talk title]",
-    detail: "[Event] · [Place]",
+    where: "[Event, place]",
   })),
 };

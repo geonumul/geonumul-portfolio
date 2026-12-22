@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Button, Eyebrow, Giant, Lead, ui } from "@/components/ui";
+import { Bio, Btn, Hello, Title, ui } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Not found" };
 
@@ -11,13 +11,13 @@ export default function NotFound() {
       <Header />
       <main id="main" className={ui.wrap}>
         <section className={ui.pageHead}>
-          <Eyebrow>404</Eyebrow>
-          <Giant size="long">Not found</Giant>
-          <Lead>This page does not exist.</Lead>
-          <div className={ui.buttons}>
-            <Button href="/" primary>
+          <Hello>404</Hello>
+          <Title>Not found</Title>
+          <Bio>This page does not exist.</Bio>
+          <div className={ui.links}>
+            <Btn href="/" main>
               Back home
-            </Button>
+            </Btn>
           </div>
         </section>
       </main>

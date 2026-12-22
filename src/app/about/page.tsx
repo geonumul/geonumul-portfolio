@@ -1,22 +1,8 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import {
-  Anchors,
-  Button,
-  Chips,
-  Display,
-  EntryRows,
-  Eyebrow,
-  Giant,
-  Media,
-  Section,
-  cx,
-  ui,
-} from "@/components/ui";
+import { Bio, Btn, Chips, Hello, Rows, Schools, Section, Timeline, Title, ui } from "@/components/ui";
 import { about } from "@/content/about";
-import { site } from "@/content/site";
-import styles from "./about.module.css";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -25,62 +11,39 @@ export default function AboutPage() {
     <>
       <Header active="about" />
       <main id="main" className={ui.wrap}>
-        <section className={styles.hero}>
-          <div className={styles.heroText}>
-            <Eyebrow>{about.eyebrow}</Eyebrow>
-            <Giant>About</Giant>
-            <Display>{about.bio}</Display>
-            <div className={cx(ui.buttons, styles.buttons)}>
-              <Button href={about.cv.href} primary>
-                {about.cv.label}
-              </Button>
-              <Button href={about.link.href}>{about.link.label}</Button>
-            </div>
-          </div>
-          <div className={styles.heroMedia}>
-            <Media
-              image={about.portrait}
-              alt={`Portrait of ${site.name}`}
-              label="Portrait"
-              ratio="4 / 5"
-              sizes="(min-width: 480px) 400px, 100vw"
-            />
+        <section className={ui.pageHead}>
+          <Hello>{about.eyebrow}</Hello>
+          <Title>About</Title>
+          <Bio>{about.bio}</Bio>
+          <div className={ui.links}>
+            <Btn href={about.cv.href} main>
+              {about.cv.label}
+            </Btn>
+            <Btn href={about.link.href}>{about.link.label}</Btn>
           </div>
         </section>
 
-        <Anchors
-          items={[
-            ["Experience", "experience"],
-            ["Education", "education"],
-            ["Awards", "awards"],
-            ["Activities", "activities"],
-            ["Skills", "skills"],
-          ]}
-        />
-
         <Section id="experience" title="Experience">
-          <EntryRows entries={about.experience} />
+          <Timeline entries={about.experience} />
         </Section>
         <Section id="education" title="Education">
-          <EntryRows entries={about.education} />
+          <Schools entries={about.education} />
         </Section>
         <Section id="awards" title="Awards" count={about.awards.length}>
-          <EntryRows entries={about.awards} />
+          <Rows entries={about.awards} />
         </Section>
         <Section id="activities" title="Activities" count={about.activities.length}>
-          <EntryRows entries={about.activities} />
+          <Rows entries={about.activities} />
         </Section>
-        <Section id="skills" title="Skills" last>
-          <div className={styles.skills}>
+        <Section id="skills" title="Skills">
+          <ul className={ui.rows}>
             {about.skills.map((group, i) => (
-              <div key={i} className={styles.group}>
-                <span className={ui.when}>{group.group}</span>
-                <div className={styles.groupItems}>
-                  <Chips items={group.items} onSurface />
-                </div>
-              </div>
+              <li key={i}>
+                <span className={ui.rowWhen}>{group.group}</span>
+                <Chips items={group.items} className={ui.rowChips} />
+              </li>
             ))}
-          </div>
+          </ul>
         </Section>
       </main>
       <Footer />
