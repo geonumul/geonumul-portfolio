@@ -53,11 +53,10 @@ export const research = {
     },
     {
       year: "2026",
-      venue: "Working paper",
-      title:
-        "Change Inside a Supplier-Dominated Sector: Incumbent Equipment Suppliers and the Anticipation of Technological Combinations in Construction Automation",
+      venue: "KICEM Annual Conference 2026",
+      title: "A Study on the Supply Structure and Compositional Change of Construction Automation Technology",
       authors: "Geon Ko, Suho Ahn",
-      note: "A shorter version was presented at the KICEM Annual Conference 2026.",
+      note: "Oral presentation, Yeosu, November 2026.",
     },
   ] as Publication[],
   projects: [
