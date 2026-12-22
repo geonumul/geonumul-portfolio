@@ -4,7 +4,8 @@ export type LinkItem = { label: string; href: string };
 
 export const site = {
   name: "Geon",
-  description: "Portfolio of Geon.",
+  title: "Spatial Design, AI Research | Geon",
+  description: "Portfolio of Geon. Spatial design projects and AI research.",
   role: "[Role · Field]",
   statement: "[One-line statement: what you design and what you study]",
   intro: "[Short introduction, two or three sentences.]",
