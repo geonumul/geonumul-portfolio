@@ -24,7 +24,7 @@ body{margin:0;background:radial-gradient(120% 90% at 50% 38%,#ecece9 0,#d6d6d2 6
 .edge{position:absolute;top:.35%;bottom:.35%;width:0;background:repeating-linear-gradient(90deg,#fbfbfa 0 1px,#b9b9b5 1px 2px);transition:width 1.4s}
 #el{right:100%}#er{left:100%}
 #shadow{position:absolute;bottom:-1.2%;height:5%;left:2%;right:2%;background:#000;opacity:.34;filter:blur(18px);transition:left 1.4s,right 1.4s}
-#home{position:fixed;left:22px;top:14px;z-index:5;padding:8px 0;color:var(--ink);font:400 19px/1.3 Baskervville,Baskerville,serif;text-decoration:none}
+#home{position:fixed;left:22px;top:14px;z-index:5;padding:8px 0;line-height:0}#home img{display:block;width:112px;height:auto}
 #ver{position:fixed;right:16px;top:12px;z-index:5;display:flex}
 #ver a{min-width:40px;padding:11px 6px;text-align:center;color:var(--soft);text-decoration:none}
 #ver a:hover{color:var(--ink)}
@@ -48,7 +48,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 </style>
 </head>
 <body>
-<a id="home" href="/#projects" aria-label="AROXEN, back to portfolio">AROXEN</a>
+<a id="home" href="/#projects" aria-label="AROXEN, back to portfolio"><img src="/logo-dark.svg" width="112" height="20" alt=""></a>
 <div id="ver" role="group" aria-label="Book version"><a href="/book/" aria-label="Version 1">V1</a><a href="/book-v2/" aria-label="Version 2" aria-current="page">V2</a></div>
 <main id="stage" aria-label="Portfolio book">
 <div id="shift"><div id="shadow"></div><div class="edge" id="el"></div><div class="edge" id="er"></div><div id="slot"></div></div>
@@ -69,7 +69,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let info, flip, single, cur = 0;
-const src = (i, large) => `/book-v2/pages/${String(i + 1).padStart(3, '0')}${large ? '-large' : ''}.webp?v=3`;
+const src = (i, large) => `/book-v2/pages/${String(i + 1).padStart(3, '0')}${large ? '-large' : ''}.webp?v=4`;
 const isSingle = () => innerWidth < 700 && innerHeight > innerWidth;
 const spread = i => {
   if (single || i === 0) return [i];
@@ -195,7 +195,7 @@ addEventListener('pointermove', e => { if (d) $('zoom').scrollTo(d[0] - e.client
 addEventListener('pointerup', () => { d = null; $('zoom').classList.remove('drag'); });
 let t;
 addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (info) make(); }, 150); });
-fetch('/book-v2/pages/pages.json?v=3').then(r => r.json()).then(j => {
+fetch('/book-v2/pages/pages.json?v=4').then(r => r.json()).then(j => {
   info = j;
   $('bar').max = info.count - 1;
   const h = +(location.hash.match(/^#p(\d+)$/) || [])[1];
