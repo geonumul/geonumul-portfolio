@@ -69,7 +69,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let info, flip, single, cur = 0;
-const src = (i, large) => `/book/pages/${String(i + 1).padStart(3, '0')}${large ? '-large' : ''}.webp?v=3`;
+const src = (i, large) => `/book/pages/${String(i + 1).padStart(3, '0')}${large ? '-large' : ''}.webp?v=4`;
 const isSingle = () => innerWidth < 700 && innerHeight > innerWidth;
 const spread = i => {
   if (single || i === 0) return [i];
