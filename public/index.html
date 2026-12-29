@@ -67,7 +67,7 @@ main{padding:0 var(--m)}
 .shot{position:relative;aspect-ratio:1170/1149}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 </style>
-<nav class="top" aria-label="Main"><a href="#projects">Projects</a><a href="/book/">Book</a><a class="ab" href="#publications">Publications</a><a class="ab" href="#awards">Awards</a><a class="ab" href="#activities">Activities</a><a href="Ko-Geon-CV.pdf" target="_blank" rel="noopener">CV</a><a class="co" href="mailto:8268go@naver.com">Contact</a></nav>
+<nav class="top" aria-label="Main"><a href="#projects">Projects</a><a href="#book">Book</a><a class="ab" href="#publications">Publications</a><a class="ab" href="#awards">Awards</a><a class="ab" href="#activities">Activities</a><a href="Ko-Geon-CV.pdf" target="_blank" rel="noopener">CV</a><a class="co" href="mailto:8268go@naver.com">Contact</a></nav>
 <main class="home">
 <section class="about" id="about">
 <div class="words">
@@ -103,9 +103,27 @@ main{padding:0 var(--m)}
 <li><a href="#project-01"><span class="n">01</span><strong>Neuro-Adaptive AI Motion</strong><span class="y">2026</span><span class="pre" aria-hidden="true"></span></a></li>
 <li><a href="#project-02"><span class="n">02</span><strong>Project title</strong><span class="y">Year</span><span class="pre" aria-hidden="true"></span></a></li>
 <li><a href="#project-03"><span class="n">03</span><strong>Project title</strong><span class="y">Year</span><span class="pre" aria-hidden="true"></span></a></li>
-<li><a href="/book/"><span class="n">04</span><strong>Portfolio Book</strong><span class="y">2026</span><span class="pre" style="background-image:url(/book/preview.jpg)" aria-hidden="true"></span></a></li>
-<li><a href="/book-v2/"><span class="n">05</span><strong>Portfolio Book v2</strong><span class="y">2026</span><span class="pre" style="background-image:url(/book-v2/preview.jpg)" aria-hidden="true"></span></a></li>
 </ul>
+</section>
+<style>
+.book{padding-bottom:104px}
+.book .say{margin:-26px 0 36px;font-size:16px;line-height:1.6;color:#a6a6a6}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px)}
+.pair a{color:#fff;text-decoration:none}
+.pair .pic{display:block;overflow:hidden;aspect-ratio:1.6;background:#d6d6d2}
+.pair img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pair a:hover img{transform:scale(1.025)}
+.pair .cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:14px;font-size:15px;color:#8f8f8f}
+.pair strong{font:400 20px/1.3 Baskervville,Baskerville,serif;font-variant-numeric:lining-nums;color:#fff}
+@media (max-width:860px){.book .say{margin:-12px 0 24px}.pair{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>
+<section class="work book" id="book">
+<h2>Portfolio Book</h2>
+<p class="say">All projects in one volume, page by page.</p>
+<div class="pair">
+<a href="/book/"><span class="pic"><img src="/book/open.jpg" width="1240" height="775" alt="Version 1 of the portfolio book, open" loading="lazy"></span><span class="cap"><strong>Version 1</strong><span>66 pages</span></span></a>
+<a href="/book-v2/"><span class="pic"><img src="/book-v2/open.jpg" width="1240" height="775" alt="Version 2 of the portfolio book, open" loading="lazy"></span><span class="cap"><strong>Version 2</strong><span>72 pages</span></span></a>
+</div>
 </section>
 <style>
 .lists{padding-top:72px}
