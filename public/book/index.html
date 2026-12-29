@@ -69,7 +69,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let info, flip, single, cur = 0;
-const src = (i, large) => `/book/pages/${String(i + 1).padStart(3, '0')}${large ? '-large' : ''}.webp?v=4`;
+const src = (i, large) => `/book/pages/${String(i + 1).padStart(3, '0')}${large ? '-large' : ''}.webp?v=5`;
 const isSingle = () => innerWidth < 700 && innerHeight > innerWidth;
 const spread = i => {
   if (single || i === 0) return [i];
@@ -195,7 +195,7 @@ addEventListener('pointermove', e => { if (d) $('zoom').scrollTo(d[0] - e.client
 addEventListener('pointerup', () => { d = null; $('zoom').classList.remove('drag'); });
 let t;
 addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (info) make(); }, 150); });
-fetch('/book/pages/pages.json').then(r => r.json()).then(j => {
+fetch('/book/pages/pages.json?v=5').then(r => r.json()).then(j => {
   info = j;
   $('bar').max = info.count - 1;
   const h = +(location.hash.match(/^#p(\d+)$/) || [])[1];
