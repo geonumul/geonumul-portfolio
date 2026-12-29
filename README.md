@@ -1,21 +1,9 @@
 # geonumul-portfolio
 
-Personal portfolio site, built with Next.js and deployed on Vercel.
+Personal portfolio site. Static HTML, deployed on Vercel.
 
-## Develop
+- `public/index.html`: the whole page (text, styles, script)
+- `public/portrait.jpg`: portrait
+- `public/Ko-Geon-CV.pdf`: CV opened by "View CV"
 
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-## Structure
-
-- `src/app` — pages: Home, Works, project detail, Research, About
-- `src/components` — shared layout and UI
-- `src/content` — site text and project data
-- `src/assets` — images
-
-Edit the files in `src/content` and the pages pick the changes up.
+To preview, run `npx serve public` and open the address it prints.
