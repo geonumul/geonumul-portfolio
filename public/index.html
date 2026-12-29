@@ -85,8 +85,8 @@ main{padding:0 var(--m)}
 .work h2{margin:0 0 40px;font-family:Baskervville,Baskerville,serif;font-size:26px;font-weight:400;line-height:1.25;letter-spacing:-.005em;color:#fff}
 .bar{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 32px;margin-bottom:28px}
 .work .bar h2{margin:0}
-.vol{margin:0;display:flex;align-items:baseline;gap:4px 24px;font-size:15px;color:#8f8f8f}
-.vol a{padding:12px 0;font:400 20px/1.2 Baskervville,Baskerville,serif;font-variant-numeric:lining-nums;color:#fff;text-decoration:none;white-space:nowrap}
+.vol{margin:0}
+.vol a{display:inline-block;padding:8px 0;font:400 20px/1.2 Baskervville,Baskerville,serif;font-variant-numeric:lining-nums;color:#fff;text-decoration:none;white-space:nowrap}
 .vol svg{width:.55em;height:.55em;margin-left:.45em;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .vol a:hover svg{transform:translate(3px,-3px)}
 .peek{position:absolute;z-index:3;right:0;top:calc(100% + 12px);width:min(46vw,620px);aspect-ratio:1.6;background:#d6d6d2 center/cover;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -105,11 +105,11 @@ main{padding:0 var(--m)}
 }
 @media (hover:hover) and (max-width:860px){.pre{right:0;width:44%}}
 @media (hover:none){.names a{align-items:center}.names .y{display:none}.pre{width:clamp(104px,30vw,220px);margin:-6px 0}}
-@media (max-width:860px){.work{padding:56px 0 64px}.work h2{margin-bottom:24px}.names a{grid-template-columns:32px minmax(0,1fr) auto;padding:20px 0;gap:12px}.names strong{font-size:20px}.bar{margin-bottom:16px}.vol{gap:4px 18px}.vol a{font-size:18px}}
+@media (max-width:860px){.work{padding:56px 0 64px}.work h2{margin-bottom:24px}.names a{grid-template-columns:32px minmax(0,1fr) auto;padding:20px 0;gap:12px}.names strong{font-size:20px}.bar{margin-bottom:16px}.vol a{font-size:18px}}
 </style>
 <section class="work" id="projects">
 <div class="bar"><h2>Architecture Projects</h2>
-<p class="vol"><span>Portfolio Book</span><a href="/book/">Version 1<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 13.5 2.5M5 2.5h8.5V11"/></svg><span class="peek" style="background-image:url(/book/open.jpg)" aria-hidden="true"></span></a><a href="/book-v2/">Version 2<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 13.5 2.5M5 2.5h8.5V11"/></svg><span class="peek" style="background-image:url(/book-v2/open.jpg)" aria-hidden="true"></span></a></p></div>
+<p class="vol"><a href="/book/">Portfolio Book<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 13.5 2.5M5 2.5h8.5V11"/></svg><span class="peek" style="background-image:url(/book/open.jpg)" aria-hidden="true"></span></a></p></div>
 <ul class="names">
 <li><a href="#project-01"><span class="n">01</span><strong>Neuro-Adaptive AI Motion</strong><span class="y">2026</span><span class="pre" aria-hidden="true"></span></a></li>
 <li><a href="#project-02"><span class="n">02</span><strong>Project title</strong><span class="y">Year</span><span class="pre" aria-hidden="true"></span></a></li>
